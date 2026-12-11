@@ -75,7 +75,7 @@ async function go(first) {
     clearTimeout(guardT); upd(); reset();
   }
   else { draw(id, true); reset(); }
-  document.title = `${ITEMS.find(n => n.id === id).t} — Glass Shell`;
+  document.title = `${ITEMS.find(n => n.id === id).t} — Dictation UI Kit`;
   if (!first) announce('Раздел: ' + ITEMS.find(n => n.id === id).t);
 }
 function refresh() {

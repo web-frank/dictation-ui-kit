@@ -1,10 +1,10 @@
-# Glass Shell
+# Dictation UI Kit
 
 Светлый интерфейс-шаблон в стиле macOS Tahoe: **жидкое стекло** на сайдбаре, чате, меню и окнах; плоские белые карточки-списки; кнопки-«пилюли» с одним чёрным акцентом; пружинные анимации; облако точек вместо логотипа; стеклянный маскот; палитра команд ⌘K. **Чистые HTML + CSS + JS, без сборки и зависимостей.**
 
 *A light macOS Tahoe-style UI shell in plain HTML/CSS/JS — liquid-glass overlays, spring animations, no build step, no dependencies.*
 
-**Демо:** https://web-frank.github.io/glass-shell/
+**Демо:** https://web-frank.github.io/dictation-ui-kit/
 
 ![Главная](docs/screenshots/home.png)
 

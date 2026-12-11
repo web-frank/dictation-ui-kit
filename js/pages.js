@@ -85,8 +85,8 @@ export function wizard() {
     `<div class="step-pane"><h4>Клавиша и язык</h4><p style="margin-bottom:12px">Удерживайте <span class="kbd">⌥</span> и говорите.</p>${list([
       row({ i: 'swap', t: 'Какая клавиша ⌥', cls: 'wrap', end: seg('w-side', ['Слева', 'Любая', 'Справа'], ['left', 'any', 'right'].indexOf(S.side), { label: 'Сторона' }) }),
       row({ i: 'globe', t: 'Язык речи', cls: 'wrap', end: seg('w-lang', ['Русский', 'English'], S.lang === 'ru' ? 0 : 1, { label: 'Язык' }) })])}</div>`,
-    `<div class="step-pane"><h4>Скажите фразу</h4><p>Нажмите «Начать» и произнесите: <strong>«Привет, Glass Shell»</strong>.</p><div class="wave ${listening ? 'live' : ''}" aria-hidden="true">${'<i></i>'.repeat(17)}</div>
-      <div class="list" style="min-height:48px;display:flex;align-items:center;padding:0 16px" aria-live="polite">${heard ? `<span style="color:var(--ink)">«Привет, Glass Shell»</span><span style="margin-left:auto">${check()}</span>` : `<span class="muted">${listening ? 'Слушаю…' : 'Здесь появится распознанный текст'}</span>`}</div></div>`][n];
+    `<div class="step-pane"><h4>Скажите фразу</h4><p>Нажмите «Начать» и произнесите: <strong>«Привет, Dictation UI Kit»</strong>.</p><div class="wave ${listening ? 'live' : ''}" aria-hidden="true">${'<i></i>'.repeat(17)}</div>
+      <div class="list" style="min-height:48px;display:flex;align-items:center;padding:0 16px" aria-live="polite">${heard ? `<span style="color:var(--ink)">«Привет, Dictation UI Kit»</span><span style="margin-left:auto">${check()}</span>` : `<span class="muted">${listening ? 'Слушаю…' : 'Здесь появится распознанный текст'}</span>`}</div></div>`][n];
   const ok = () => n === 0 ? S.perm.mic && S.perm.ax : n === 2 ? heard : true;
   const body = () => `${stepper(STEPS, n)}<div id="wz">${pane()}</div>`;
   const foot = () => `<footer id="wzf" style="padding:0;display:flex;gap:8px;justify-content:space-between;margin-top:20px">${n ? btn('Назад', '', 'data-wz="back"') : '<span></span>'}<span style="display:flex;gap:8px">${n === 2 ? btn(listening ? 'Слушаю…' : 'Начать', '', `data-wz="rec" ${listening || heard ? 'disabled' : ''}`) : ''}${btn(n === 2 ? 'Готово' : 'Далее', 'primary', `data-wz="next" ${ok() ? '' : 'disabled'}`)}</span></footer>`;
@@ -114,7 +114,7 @@ export const PAGES = {
   home: {
     html: () => `
     <div class="hero"><canvas id="logo" role="img" aria-label="Логотип: облако точек. Нажмите, чтобы получить совет" tabindex="0"></canvas>
-      <div><h1>Glass Shell</h1><button class="chip" data-pop="status" aria-label="Статус: работает. Подробнее"><i class="dot ok"></i>Работает</button></div>
+      <div><h1>Dictation UI Kit</h1><button class="chip" data-pop="status" aria-label="Статус: работает. Подробнее"><i class="dot ok"></i>Работает</button></div>
       <div class="actions">${btn('Остановить', '', 'data-act="stop"')}<button class="btn round" data-menu="more" aria-label="Ещё" data-tip="Ещё">${icon('more', 'ic')}</button></div></div>
     <button class="hint" id="hint">Нажмите на логотип, чтобы получить совет.</button>
     <div class="tip-wrap ${S.tipOpen ? 'open' : ''}" id="tipwrap"><div><div class="tip">${tile('spark')}<div class="t"><b>Совет</b><small id="tiptext">${TIPS[S.tip]}</small></div><small id="tipn">${S.tip + 1} из ${TIPS.length}</small>${btn('Ещё совет', '', 'data-act="tip"')}${btn('Закрыть', '', 'data-act="tipclose"')}</div></div></div>
