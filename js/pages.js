@@ -16,7 +16,7 @@ export const S = {
   perm: store.get('perm', { mic: false, ax: false }),
   mac: store.get('mac', { mic: true, screen: false, ax: true, disk: false, notif: true }),
   vm: 'off', tg: store.get('tg', true), tgAllow: store.get('tgAllow', { anna: true, max: true, work: false }), tgNotify: store.get('tgNotify', 1),
-  folders: store.get('folders', ['~/Documents/Проекты', '~/Downloads']),
+  folders: store.get('folders', ['~/Documents/Demo', '~/Downloads']),
   facts: store.get('facts', []), memTab: 0,
   secrets: store.get('secrets', [
     { id: 's1', name: 'OPENROUTER_API_KEY', hint: 'a9f2', when: 'сегодня' },
@@ -27,7 +27,7 @@ export const S = {
 const TIPS = ['Создавайте агентов: специалиста со своими инструкциями и памятью, например исследователя или редактора.', 'Нажмите ⌘K — быстрый переход в любой раздел.', 'Удерживайте ⌥ в любом приложении и говорите — текст появится в поле ввода.'];
 
 export const NAV = [
-  { id: 'home', t: 'Главная', i: 'home' }, { id: 'voice', t: 'Диктовка', i: 'wave' },
+  { id: 'home', t: 'Главная', i: 'home' }, { id: 'voice', t: 'Голосовой ввод', i: 'wave' },
   { g: 'Агент' }, { id: 'model', t: 'Модель', i: 'cpu' }, { id: 'computer', t: 'Компьютер', i: 'monitor' }, { id: 'plugins', t: 'Плагины', i: 'puzzle' }, { id: 'memory', t: 'Память', i: 'brain' },
   { g: 'Разрешения' }, { id: 'chat', t: 'Telegram', i: 'send' }, { id: 'mac', t: 'Mac', i: 'laptop' }, { id: 'secrets', t: 'Секреты', i: 'key' },
   { g: 'Другое' }, { id: 'updates', t: 'Обновления', i: 'download', badge: 1 }, { id: 'kit', t: 'Компоненты', i: 'grid' },
@@ -66,7 +66,7 @@ const TABS = ['Для вас', 'Приложения', 'Сервисы', 'Доп
 const persistSecrets = () => store.set('secrets', S.secrets);
 const maskKey = s => `••••••••${esc(s.hint)}`;
 
-/* ---------- Разрешения (для диктовки и мастера) ---------- */
+/* ---------- Разрешения (для голосового ввода и мастера) ---------- */
 export async function grant(key, el) {
   el?.classList.add('loading'); await sleep(650);
   S.perm[key] = true; store.set('perm', S.perm);
@@ -74,12 +74,12 @@ export async function grant(key, el) {
 }
 const permEnd = (key, label) => S.perm[key] ? tag('Разрешено', 'ok', true) : btn('Разрешить', 'sm', `data-perm="${key}" aria-label="${label}: разрешить"`);
 
-/* ---------- Мастер «Первый запуск диктовки»: Stepper из 3 шагов в модалке ---------- */
+/* ---------- Мастер «Настройка голосового ввода»: Stepper из 3 шагов в модалке ---------- */
 export function wizard() {
   const STEPS = ['Разрешения', 'Клавиша', 'Проверка'];
   let n = 0, heard = false, listening = false;
   const pane = () => [
-    `<div class="step-pane"><h4>Дайте доступ</h4><p style="margin-bottom:12px">Без этого диктовка не заработает.</p>${list([
+    `<div class="step-pane"><h4>Дайте доступ</h4><p style="margin-bottom:12px">Без этого голосовой ввод не заработает.</p>${list([
       row({ i: 'mic', t: 'Микрофон', s: 'Слушать, пока вы держите клавишу.', end: permEnd('mic', 'Микрофон') }),
       row({ i: 'hand', t: 'Универсальный доступ', s: 'Вставлять текст в другие приложения.', end: permEnd('ax', 'Универсальный доступ') })])}</div>`,
     `<div class="step-pane"><h4>Клавиша и язык</h4><p style="margin-bottom:12px">Удерживайте <span class="kbd">⌥</span> и говорите.</p>${list([
@@ -90,7 +90,7 @@ export function wizard() {
   const ok = () => n === 0 ? S.perm.mic && S.perm.ax : n === 2 ? heard : true;
   const body = () => `${stepper(STEPS, n)}<div id="wz">${pane()}</div>`;
   const foot = () => `<footer id="wzf" style="padding:0;display:flex;gap:8px;justify-content:space-between;margin-top:20px">${n ? btn('Назад', '', 'data-wz="back"') : '<span></span>'}<span style="display:flex;gap:8px">${n === 2 ? btn(listening ? 'Слушаю…' : 'Начать', '', `data-wz="rec" ${listening || heard ? 'disabled' : ''}`) : ''}${btn(n === 2 ? 'Готово' : 'Далее', 'primary', `data-wz="next" ${ok() ? '' : 'disabled'}`)}</span></footer>`;
-  modal({ title: 'Первый запуск диктовки', wide: true, actions: [], body: `<div id="wzr">${body()}${foot()}</div>`,
+  modal({ title: 'Настройка голосового ввода', wide: true, actions: [], body: `<div id="wzr">${body()}${foot()}</div>`,
     onMount(d, close) {
       const r = $('#wzr', d), draw = () => { r.innerHTML = body() + foot(); r.querySelector('[data-wz=next]:not([disabled]),[data-perm]')?.focus({ preventScroll: true }); };
       d.addEventListener('click', async e => {
@@ -100,7 +100,7 @@ export function wizard() {
         if (b.closest('[data-seg=w-lang]')) { S.lang = ['ru', 'en'][b.dataset.i]; return; }
         const w = b.dataset.wz; if (!w) return;
         if (w === 'back') { n--; draw(); }
-        else if (w === 'next') { if (n < 2) { n++; draw(); } else { S.voice = true; store.set('voice', true); close(true); toast('Диктовка настроена и включена'); ctx.refresh?.(); } }
+        else if (w === 'next') { if (n < 2) { n++; draw(); } else { S.voice = true; store.set('voice', true); close(true); toast('Голосовой ввод настроен и включён'); ctx.refresh?.(); } }
         else if (w === 'rec') { listening = true; draw(); await sleep(1800); listening = false; heard = true; draw(); $('[data-wz=next]', d)?.focus(); }
       });
       d.addEventListener('gs:ready', () => {});
@@ -133,16 +133,16 @@ export const PAGES = {
   },
 
   voice: {
-    html: () => `${head('wave', 'Диктовка', 'Удерживайте сочетание клавиш в любом приложении и говорите. Текст появится в поле ввода.')}
-    ${list([row({ i: 'wave', t: 'Диктуйте где угодно', s: 'Удерживайте сочетание клавиш в любом приложении и говорите.', end: sw('voice', S.voice, 'Диктовка') }),
-      row({ i: 'spark', t: 'Первый запуск диктовки', s: 'Краткое знакомство: разрешения, клавиша и первая попытка.', cls: 'wrap', end: btn('Настроить', 'primary', 'data-act="wizard"') })])}
+    html: () => `${head('wave', 'Голосовой ввод', 'Удерживайте сочетание клавиш в любом приложении и говорите. Текст появится в поле ввода.')}
+    ${list([row({ i: 'wave', t: 'Говорите вместо печати', s: 'Удерживайте сочетание клавиш в любом приложении и говорите.', end: sw('voice', S.voice, 'Голосовой ввод') }),
+      row({ i: 'spark', t: 'Настройка голосового ввода', s: 'Краткое знакомство: разрешения, клавиша и первая попытка.', cls: 'wrap', end: btn('Настроить', 'primary', 'data-act="wizard"') })])}
     <h2>Разрешения</h2>
-    ${list([row({ i: 'mic', t: 'Микрофон', s: 'Для диктовки нужен доступ к микрофону.', end: permEnd('mic', 'Микрофон') }),
+    ${list([row({ i: 'mic', t: 'Микрофон', s: 'Для голосового ввода нужен доступ к микрофону.', end: permEnd('mic', 'Микрофон') }),
       row({ i: 'hand', t: 'Универсальный доступ', s: 'Без него нельзя распознать сочетание клавиш и вставлять текст в другие приложения.', end: permEnd('ax', 'Универсальный доступ') })])}
     <h2>Сочетание клавиш</h2>
     ${list([row({ i: 'keyboard', t: 'Сочетание клавиш', s: 'Работает во всех приложениях.', cls: 'wrap', end: `<span class="kbd">⌥</span>${btn('Изменить', '', 'data-toast="Нажмите новое сочетание"')}` }),
-      row({ i: 'swap', t: 'Сторона', s: 'Какая клавиша ⌥ запускает диктовку.', cls: 'wrap', end: seg('side', ['Слева', 'Любая', 'Справа'], ['left', 'any', 'right'].indexOf(S.side), { label: 'Сторона' }) }),
-      row({ i: 'hand', t: 'Режим сочетания', s: 'Удерживайте для диктовки или нажмите дважды, чтобы говорить без удержания.', cls: 'wrap', end: `<button class="select" data-menu="mode" aria-label="Режим сочетания"><span class="t">Удерживать или нажать дважды</span>${icon('chevd', 'ic')}</button>` })])}`,
+      row({ i: 'swap', t: 'Сторона', s: 'Какая клавиша ⌥ запускает голосовой ввод.', cls: 'wrap', end: seg('side', ['Слева', 'Любая', 'Справа'], ['left', 'any', 'right'].indexOf(S.side), { label: 'Сторона' }) }),
+      row({ i: 'hand', t: 'Режим сочетания', s: 'Удерживайте для записи или нажмите дважды, чтобы говорить без удержания.', cls: 'wrap', end: `<button class="select" data-menu="mode" aria-label="Режим сочетания"><span class="t">Удерживать или нажать дважды</span>${icon('chevd', 'ic')}</button>` })])}`,
   },
 
   model: {
@@ -227,7 +227,7 @@ export const PAGES = {
 
   mac: {
     html: () => {
-      const M = [['mic', 'mic', 'Микрофон', 'Нужен для диктовки и голосовых сообщений.'], ['screen', 'monitor', 'Запись экрана', 'Чтобы агент видел окна, с которыми работает.'], ['ax', 'hand', 'Универсальный доступ', 'Нажимать клавиши и вставлять текст.'], ['disk', 'folder', 'Полный доступ к диску', 'Только если нужно искать файлы везде.'], ['notif', 'bubble', 'Уведомления', 'Сообщать, когда задача выполнена.']];
+      const M = [['mic', 'mic', 'Микрофон', 'Нужен для голосового ввода и голосовых сообщений.'], ['screen', 'monitor', 'Запись экрана', 'Чтобы агент видел окна, с которыми работает.'], ['ax', 'hand', 'Универсальный доступ', 'Нажимать клавиши и вставлять текст.'], ['disk', 'folder', 'Полный доступ к диску', 'Только если нужно искать файлы везде.'], ['notif', 'bubble', 'Уведомления', 'Сообщать, когда задача выполнена.']];
       const on = M.filter(m => S.mac[m[0]]).length;
       return `${head('laptop', 'Mac', 'Разрешения системы. Их выдаёте вы, агент не может включить их сам.')}
       <div class="card" style="margin-bottom:16px"><div class="head"><h3>Готовность</h3>${on === M.length ? tag('Всё готово', 'ok', true) : tag(`Не хватает: ${M.length - on}`, 'warn', true)}</div>

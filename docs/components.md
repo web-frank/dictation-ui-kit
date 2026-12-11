@@ -16,7 +16,7 @@
 | Toast | `toast(text, {action, onAction})` | `aria-live`, пауза при наведении, «Отменить» |
 | Progress | `progress(value?, label)` | без значения — неопределённый |
 | Skeleton | `skelRows(n)` | показывается при смене вкладки |
-| Stepper | `stepper(steps, current)` | мастер «Первый запуск диктовки» |
+| Stepper | `stepper(steps, current)` | мастер «Настройка голосового ввода» |
 | Tag | `tag(text, 'ok'｜'warn'｜'danger'｜'info'｜'solid'｜'outline')` | |
 | Empty state | `empty('search'｜'keys'｜'quiet', title, text)` | SVG без файлов |
 
