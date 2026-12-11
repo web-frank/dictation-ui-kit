@@ -1,0 +1,75 @@
+/* Страницы-примеры: секреты, компьютер, витрина #kit */
+
+/* Список с сортировкой перетаскиванием */
+.sortable .row{grid-template-columns:28px minmax(0,1fr) auto;touch-action:pan-y}
+.sortable .row.plain{grid-template-columns:28px minmax(0,1fr) auto}
+.sortable .row::before{left:var(--row-px)!important}
+.grip{display:grid;place-items:center;width:28px;height:36px;margin-left:-6px;border-radius:8px;color:var(--icon-faint);cursor:grab;touch-action:none;transition:color var(--t-fast),background var(--t-fast)}
+.grip:hover{color:var(--ink-2);background:var(--pill)}
+.grip:active{cursor:grabbing}
+.grip svg{width:16px;height:16px}
+.row.dragging{z-index:5;background:var(--bg-card);box-shadow:0 12px 32px rgba(0,0,0,.18),0 0 0 1px var(--hair);border-radius:var(--r-field);transition:box-shadow var(--t)}
+.row.dragging::before{display:none}
+.row.settle{transition:transform .5s var(--spring)}
+.mono{font:12.5px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0}
+.secret-name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:500}
+.removing{animation:row-out .28s var(--ease) forwards}
+@keyframes row-out{to{opacity:0;transform:translateX(24px)}}
+
+/* Группы карточек */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.card{background:var(--bg-card);border-radius:var(--r-card);box-shadow:0 0 0 1px var(--hair);padding:var(--s4)}
+.card h3{font-size:14px;letter-spacing:-.006em;font-weight:600}
+.card .big{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:var(--s2) 0 var(--s1)}
+.card .meta{display:flex;justify-content:space-between;color:var(--ink-2);font-size:var(--fs-small);margin-top:var(--s2)}
+.card .head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.vm-state{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3)}
+
+/* Витрина компонентов */
+.kit-sec{margin-top:var(--s5)}
+.kit-sec>h2{display:flex;align-items:baseline;gap:var(--s2)}
+.kit-sec>h2 code,.kit-note code{font:11.5px ui-monospace,Menlo,monospace;color:var(--ink-2);background:var(--pill);padding:2px 6px;border-radius:6px;font-weight:500}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:var(--s3) var(--s2);padding:var(--s4);background:var(--bg-card);border-radius:var(--r-card);box-shadow:0 0 0 1px var(--hair);align-items:center;justify-items:start}
+.states>.st-h{font-size:var(--fs-micro);font-weight:600;letter-spacing:.02em;color:var(--ink-2);text-transform:none}
+.states.rows{grid-template-columns:repeat(5,minmax(0,1fr))}
+.row[disabled]{opacity:.45;pointer-events:none}
+.states .wide{grid-column:1/-1;width:100%}
+.demo{padding:var(--s4);background:var(--bg-card);border-radius:var(--r-card);box-shadow:0 0 0 1px var(--hair);display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.demo.col{display:grid}
+.demo.glassbg{background:var(--scene);box-shadow:0 0 0 1px var(--hair);padding:var(--s5)}
+.demo .glass{padding:var(--s3) var(--s4);border-radius:var(--r-menu);display:inline-block}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:var(--s2)}
+.sw{border-radius:var(--r-field);padding:var(--s3);font-size:var(--fs-small);box-shadow:inset 0 0 0 1px var(--hair)}
+.sw b{display:block;font-weight:600}
+.type-demo>*{margin:0}
+.type-demo{display:grid;gap:var(--s2)}
+.kit-note{color:var(--ink-2);font-size:13px;margin:0 var(--s1) var(--s2)}
+
+/* Узкие экраны */
+@media(max-width:760px){
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .row.wrap{grid-template-columns:var(--tile-col) minmax(0,1fr)}
+  .row.wrap .end{grid-column:2/-1;justify-content:flex-start;flex-wrap:wrap}
+  .row.plain.wrap{grid-template-columns:minmax(0,1fr)}
+  .row.plain.wrap .end{grid-column:1}
+  .hero{flex-wrap:wrap;gap:var(--s4)}
+  .hero .actions{margin-left:0;width:100%}
+  .states{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .states.rows{grid-template-columns:minmax(0,1fr)}
+  .btn,.select{min-height:40px}
+  .btn.sm{min-height:36px}
+  .seg button{height:38px}
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .tabs.seg{display:flex;flex-wrap:nowrap}
+  .seg button{flex:none}
+  .tabs{margin-right:0}
+  .plugin .end .btn{padding:0 var(--s3)}
+  .row-form{flex-wrap:wrap}
+}
+@media(max-width:360px){
+  h1{font-size:20px}
+  .row{padding:var(--s3)}
+  .hero canvas{width:64px;height:64px}
+}
+.states>*{min-width:0}
+.states .field{width:100%}

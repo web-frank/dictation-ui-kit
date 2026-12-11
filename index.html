@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Glass Shell — светлый интерфейс в стиле macOS</title>
+<meta name="description" content="Открытый UI-шаблон в стиле macOS Tahoe: жидкое стекло, сайдбар, карточки-списки, пилюли, пружинные анимации. Чистый HTML/CSS/JS без сборки.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f3f4">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/glass.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержимому</a>
+<div class="window" id="window">
+  <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+  <aside class="side glass" aria-label="Боковая панель">
+    <label class="search"><span data-ic="search" style="display:flex"></span><input id="sq" type="search" placeholder="Поиск" aria-label="Поиск по разделам" autocomplete="off"><kbd aria-hidden="true">⌘K</kbd></label>
+    <nav class="nav" id="nav" aria-label="Разделы"></nav>
+    <div class="status-dock"><div class="card-mini"><i class="dot ok"></i><b style="font-weight:500">Работает</b></div></div>
+  </aside>
+  <main class="main" id="main" tabindex="-1"><div id="view"></div></main>
+</div>
+
+<div class="mascot">
+  <button class="duck" id="duck" aria-label="Открыть чат с ассистентом" aria-expanded="false" aria-controls="chat" data-tip="Чат с ассистентом">
+    <span class="lens"></span>
+    <svg viewBox="0 0 84 80" aria-hidden="true">
+      <defs>
+        <radialGradient id="dg-body" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#c8f1ff" stop-opacity=".72"/><stop offset=".75" stop-color="#7ccbf2" stop-opacity=".56"/><stop offset="1" stop-color="#4aa8e0" stop-opacity=".66"/></radialGradient>
+        <radialGradient id="dg-glow" cx=".5" cy="1" r=".75"><stop offset="0" stop-color="#9ff0ff" stop-opacity=".9"/><stop offset="1" stop-color="#9ff0ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="dg-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#fff" stop-opacity=".18"/><stop offset=".8" stop-color="#ffc2ea" stop-opacity=".55"/><stop offset="1" stop-color="#b7a2ff" stop-opacity=".85"/></linearGradient>
+        <linearGradient id="dg-spec" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="dg-beak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9d3b"/></linearGradient>
+        <radialGradient id="dg-cheek"><stop offset="0" stop-color="#ff8fc3" stop-opacity=".6"/><stop offset="1" stop-color="#ff8fc3" stop-opacity="0"/></radialGradient>
+        <filter id="dg-blur"><feGaussianBlur stdDeviation="2.2"/></filter>
+      </defs>
+      <ellipse cx="42" cy="75" rx="24" ry="3.5" fill="#4aa8e0" opacity=".4" filter="url(#dg-blur)"/>
+      <path class="wing" d="M13 43c-7 2-8 13-1 15 5 1.5 8-4 7-10z" fill="#a8e4fb" fill-opacity=".7" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>
+      <path class="wing r" d="M71 43c7 2 8 13 1 15-5 1.5-8-4-7-10z" fill="#a8e4fb" fill-opacity=".7" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>
+      <path d="M42 12C60 12 74 24 74 42C74 60 62 70 42 70C22 70 10 60 10 42C10 24 24 12 42 12Z" fill="url(#dg-body)"/>
+      <path d="M42 12C60 12 74 24 74 42C74 60 62 70 42 70C22 70 10 60 10 42C10 24 24 12 42 12Z" fill="url(#dg-glow)"/>
+      <path d="M42 12C60 12 74 24 74 42C74 60 62 70 42 70C22 70 10 60 10 42C10 24 24 12 42 12Z" fill="none" stroke="url(#dg-rim)" stroke-width="1.6"/>
+      <ellipse cx="30" cy="25" rx="14" ry="7" transform="rotate(-30 30 25)" fill="url(#dg-spec)"/>
+      <ellipse cx="62" cy="58" rx="4.5" ry="2" transform="rotate(-35 62 58)" fill="#fff" opacity=".6"/>
+      <circle cx="24" cy="50" r="6" fill="url(#dg-cheek)"/><circle cx="60" cy="50" r="6" fill="url(#dg-cheek)"/>
+      <ellipse class="eye" cx="32" cy="40" rx="4.2" ry="5.6" fill="#15222c"/><ellipse class="eye" cx="52" cy="40" rx="4.2" ry="5.6" fill="#15222c"/>
+      <circle cx="33.4" cy="37.8" r="1.6" fill="#fff"/><circle cx="53.4" cy="37.8" r="1.6" fill="#fff"/><circle cx="31" cy="42.4" r=".8" fill="#fff" opacity=".7"/><circle cx="51" cy="42.4" r=".8" fill="#fff" opacity=".7"/>
+      <path d="M37 47c1.6-2.4 8.4-2.4 10 0 .9 2.3-3 4.8-5 4.8s-5.9-2.5-5-4.8z" fill="url(#dg-beak)"/><ellipse cx="41" cy="47.6" rx="2.6" ry=".9" fill="#fff" opacity=".7"/>
+    </svg>
+  </button>
+  <div class="avatar" aria-hidden="true"><span>G</span></div>
+</div>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<section class="chat glass" id="chat" hidden role="dialog" aria-modal="false" aria-label="Чат с ассистентом">
+  <div class="chat-grab" aria-hidden="true"></div>
+  <header><div class="who"><b>Ассистент · Чат</b><small class="muted">AI assistant</small></div><button class="btn round" id="chatclose" aria-label="Закрыть чат" data-tip="Закрыть" data-ic="x"></button></header>
+  <div class="msgs" id="msgs" role="log" aria-live="polite" aria-label="Сообщения"><div class="msg me">Как дела?</div><div class="sep">Непрочитанные сообщения</div><div class="msg ai">У меня всё хорошо, спасибо. Работаю без сбоев.
+
+Хотите, перескажу непрочитанные чаты?</div></div>
+  <div class="chips" id="chips"><button><span data-ic="search"></span>Проверка фактов</button><button><span data-ic="facts"></span>Краткое содержание</button><button><span data-ic="eye"></span>Что я пропустил?</button></div>
+  <form class="composer" id="cform"><input id="cin" placeholder="Спросите что угодно…" autocomplete="off" aria-label="Сообщение">
+    <div class="bar"><span data-ic="clip" style="display:flex"></span>
+    <button type="button" class="btn sm" id="modelchip" aria-haspopup="menu" aria-expanded="false">Sonnet 5.5</button><button type="button" class="btn sm"><span data-ic="bolt" style="display:flex"></span>Низкая</button><span class="grow"></span>
+    <span data-ic="mic" style="display:flex"></span></div></form>
+</section>
+
+<dialog class="palette glass" id="palette" aria-label="Быстрый переход">
+  <input id="pin" role="combobox" aria-expanded="true" aria-controls="pl" aria-autocomplete="list" placeholder="Куда перейти?" autocomplete="off" aria-label="Куда перейти?">
+  <ul id="pl" role="listbox" aria-label="Разделы"></ul>
+  <footer aria-hidden="true"><span><kbd>↑↓</kbd>выбор</span><span><kbd>↵</kbd>открыть</span><span><kbd>esc</kbd>закрыть</span></footer>
+</dialog>
+<div class="toasts" id="toasts" role="status" aria-live="polite" aria-relevant="additions"></div>
+<div class="sr" id="live" aria-live="assertive" aria-atomic="true"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

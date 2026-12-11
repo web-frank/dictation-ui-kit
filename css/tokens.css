@@ -1,0 +1,50 @@
+/* Токены дизайна. Только светлая тема. Подробности — docs/tokens.md */
+:root{
+  color-scheme:light;
+
+  /* Цвет */
+  --bg-canvas:#f3f3f4; --bg-side:rgba(242,243,247,.58); --bg-card:#fff; --bg-card-2:#fafafa;
+  --pill:#efeff1; --pill-hover:#e5e5e8; --pill-active:#dcdce0; --search:rgba(0,0,0,.065);
+  --ink:#0b0b0c; --ink-2:#55555a; --ink-3:#6e6e73; --icon-faint:#a1a1a6;   /* текст ≥ 4.5:1 на белом и на холсте */
+  --accent:#111; --accent-ink:#fff; --accent-hover:#2a2a2d; --focus:#111;
+  --hair:rgba(0,0,0,.08); --ring:rgba(0,0,0,.14);
+  --danger:#c4262e; --danger-bg:#fde8e9; --ok:#1f9d55; --ok-ink:#11663a; --ok-bg:#e3f5ea;
+  --warn-ink:#80500a; --warn-bg:#fff1d6; --info-ink:#1d4fa8; --info-bg:#e5eefc;
+  --scene:radial-gradient(1200px 700px at 12% 8%,#cfe6ff 0,transparent 60%),radial-gradient(900px 600px at 92% 12%,#f1d9ff 0,transparent 55%),radial-gradient(1000px 700px at 70% 100%,#d6f5e6 0,transparent 55%),#e9ecf2;
+
+  /* Стекло */
+  --glass-bg:rgba(255,255,255,.62); --glass-bg-strong:rgba(255,255,255,.80);
+  --glass-blur:28px; --glass-sat:1.8;
+  --glass-hi:rgba(255,255,255,.85);            /* верхний блик */
+  --glass-edge:rgba(0,0,0,.07);                /* внутренний контур */
+  --glow-a:#8ec5ff; --glow-b:#ffb3e1;          /* цветная подсветка по краю */
+  --glass-shadow:0 18px 50px rgba(30,40,80,.20),0 2px 8px rgba(30,40,80,.08);
+  --win-shadow:0 30px 80px rgba(20,20,40,.22),0 2px 0 rgba(255,255,255,.6) inset;
+
+  /* Сетка отступов 4 / 8 / 12 / 16 / 24 */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --row-px:16px; --row-py:12px; --tile-col:30px;
+
+  /* Радиусы: внутренний = внешний − отступ */
+  --r-window:26px; --r-hero:22px; --r-card:18px; --r-field:12px; --r-tile:9px; --r-pill:999px;
+  --r-menu:18px;  --pad-menu:6px;  --r-menu-item:calc(var(--r-menu) - var(--pad-menu));       /* 12 */
+  --r-chat:28px;  --pad-chat:12px; --r-composer:calc(var(--r-chat) - var(--pad-chat));         /* 16 */
+  --r-modal:28px; --pad-modal:24px;
+  --r-palette:22px; --pad-palette:6px; --r-palette-item:calc(var(--r-palette) - var(--pad-palette)); /* 16 */
+
+  /* Типографика */
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
+  --fs-h1:24px; --fs-h2:13px; --fs-body:14px; --fs-small:12px; --fs-micro:11px;
+
+  /* Движение */
+  --ease:cubic-bezier(.32,.72,0,1);
+  --spring:linear(0,.009 1.1%,.036 2.3%,.15 5.3%,.34 8.4%,.58 12.3%,.79 16.5%,.94 20.8%,1.03 25%,1.07 28.6%,1.08 32%,1.065 36%,1.04 41%,1.02 47%,1.005 55%,.998 66%,1);
+  --spring-soft:linear(0,.02 2%,.1 5%,.3 9.5%,.55 14.5%,.78 20%,.93 26%,1.01 32%,1.025 38%,1.02 45%,1.008 55%,1);
+  --t-fast:.12s; --t:.22s; --t-slow:.4s; --t-spring:.6s;
+  --side-w:232px;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+@supports not (transition-timing-function:linear(0,1)){
+  :root{--spring:cubic-bezier(.34,1.36,.64,1);--spring-soft:cubic-bezier(.34,1.15,.64,1)}
+}
+@media(max-width:900px){:root{--side-w:204px}}
