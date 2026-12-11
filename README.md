@@ -6,6 +6,10 @@
 
 **Демо:** https://web-frank.github.io/dictation-ui-kit/
 
+> **Аналог дизайна [Dictator для macOS от Telegram](https://macos.telegram.org/dictator/).** Это независимая реплика внешнего вида на чистых HTML/CSS/JS, без кода и ресурсов оригинала. Если правообладатель попросит удалить репозиторий или изменить оформление, я сделаю это.
+
+*An independent look-alike of the design of Telegram's Dictator for macOS. No original code or assets. Will be removed or changed on request from the rights holder.*
+
 ![Главная](docs/screenshots/home.png)
 
 | Чат-панель и маскот | Мастер «Настройка голосового ввода» | Палитра ⌘K |
